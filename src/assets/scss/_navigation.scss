@@ -1,0 +1,452 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ─── Pantalla principal: hero + navbar inferior ───
+.landing-screen {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+
+  .header--landing {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+
+    @include respond-to(lg) {
+      padding-bottom: $navbar-hero-height;
+    }
+  }
+
+  .navbar--hero {
+    @include respond-to(lg) {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+    }
+  }
+}
+
+// Hero ajustado a landing
+.header--landing {
+  min-height: calc(100vh - #{$bottom-nav-height});
+  min-height: calc(100dvh - #{$bottom-nav-height});
+
+  @include respond-to(lg) {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .header-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 1.5rem;
+    padding-bottom: 6rem;
+
+    @include respond-to(lg) {
+      padding-bottom: 2rem;
+    }
+  }
+
+  .header-subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    font-family: $font-primary;
+    opacity: 1;
+    animation: none;
+  }
+
+  .header-title {
+    font-size: clamp(2.75rem, 9vw, 4.75rem);
+    margin: 0.35rem 0 0.5rem;
+  }
+
+  .header-mono {
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+    font-weight: 300;
+  }
+}
+
+.hero-ornament {
+  display: flex;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid rgba($white, 0.55);
+    background: transparent;
+    transition: all 0.35s ease;
+
+    &--active {
+      background: $white;
+      border-color: $white;
+      transform: scale(1.15);
+    }
+  }
+}
+
+.btn-hero-cta {
+  background: linear-gradient(105deg, lighten($danger, 6%) 0%, $danger 55%, darken($danger, 6%) 100%);
+  color: $white;
+  padding: 0.85rem 2.25rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 28px rgba($danger, 0.4);
+
+  &:hover {
+    color: $white;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba($danger, 0.5);
+    filter: brightness(1.05);
+  }
+}
+
+.social-icons--hero {
+  position: absolute;
+  top: 1.25rem;
+  left: 15px;
+  z-index: 5;
+}
+
+.hero-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(#{$bottom-nav-height} + 12px);
+  transform: none;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.25rem;
+  gap: 0;
+
+  @include respond-to(lg) {
+    bottom: calc(#{$navbar-hero-height} + 1.25rem);
+    justify-content: center;
+  }
+
+  &__rings {
+    position: absolute;
+    left: 1.25rem;
+    display: flex;
+    gap: 0.65rem;
+
+    @include respond-to(lg) {
+      left: 2rem;
+    }
+  }
+}
+
+.hero-ring {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid rgba($white, 0.45);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: $white;
+    background: rgba($white, 0.12);
+  }
+}
+
+// Ocultar flechas antiguas / progress en hero
+.header--landing .hero-progress,
+.header--landing .hero-arrows {
+  display: none;
+}
+
+// ─── Navbar hero (desktop, pie del hero) ───
+.navbar--hero {
+  display: none;
+  background: $white;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.08);
+  padding: 0;
+  position: relative;
+
+  @include respond-to(lg) {
+    display: block;
+  }
+
+  .navbar-inner {
+    min-height: $navbar-hero-height;
+    align-items: center;
+  }
+
+  .navbar-collapse {
+    display: flex !important;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    max-height: none;
+    overflow: visible;
+    width: 100%;
+  }
+
+  .navbar-nav {
+    flex-direction: row;
+    flex: 1;
+
+    &--left {
+      justify-content: flex-end;
+      padding-right: 1rem;
+    }
+
+    &--right {
+      justify-content: flex-start;
+      padding-left: 1rem;
+    }
+  }
+
+  .nav-link {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    padding: 0.5rem 0.85rem;
+
+    &--active,
+    &.router-link-active {
+      color: $danger;
+    }
+  }
+
+  .brand {
+    flex-shrink: 0;
+    padding: 0.5rem 1.25rem;
+    border-left: 1px solid #eee;
+    border-right: 1px solid #eee;
+  }
+
+  .brand-img {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+.navbar__progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba($danger, 0.12);
+  z-index: 2;
+}
+
+.navbar__progress-fill {
+  height: 100%;
+  background: $danger;
+  transition: width 0.1s linear;
+}
+
+// ─── Navbar páginas internas (desktop sticky) ───
+.navbar--page {
+  display: none;
+
+  @include respond-to(lg) {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: $white;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+    padding: 0.75rem 0;
+  }
+
+  .navbar-toggler {
+    display: none;
+  }
+
+  .navbar-collapse {
+    @include respond-to(lg) {
+      display: flex !important;
+      flex: 1;
+      align-items: center;
+      justify-content: space-between;
+      max-height: none !important;
+      overflow: visible;
+      width: 100%;
+    }
+  }
+
+  .navbar-nav {
+    @include respond-to(lg) {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+
+  .nav-link--active,
+  .nav-link.router-link-active {
+    color: $danger;
+  }
+}
+
+// Header móvil en páginas internas
+@media (max-width: 991.98px) {
+  .page-hero {
+    display: none;
+  }
+}
+
+.page-mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  padding-top: max(0.85rem, env(safe-area-inset-top));
+  background: $white;
+  border-bottom: 1px solid #eee;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+
+  @include respond-to(lg) {
+    display: none;
+  }
+
+  .brand-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid $danger;
+  }
+
+  .brand-title {
+    font-family: $font-display;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+// ─── Bottom navigation (app móvil) ───
+.bottom-nav {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1100;
+  min-height: $bottom-nav-height;
+  padding: 0.35rem 0.15rem;
+  padding-bottom: calc(0.35rem + env(safe-area-inset-bottom));
+  background: rgba($white, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.06);
+
+  @include respond-to(lg) {
+    display: none;
+  }
+
+  &__item {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    padding: 0.2rem 0.1rem;
+    color: #9ca3af;
+    text-decoration: none;
+    min-width: 0;
+    max-width: 72px;
+    transition: color 0.25s ease;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 28px;
+      height: 2px;
+      background: $danger;
+      border-radius: 0 0 2px 2px;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    &:hover {
+      color: lighten($danger, 5%);
+    }
+
+    &:active {
+      opacity: 0.85;
+    }
+
+    &--active {
+      color: $danger;
+
+      &::before {
+        transform: translateX(-50%) scaleX(1);
+      }
+
+      .bottom-nav__icon-wrap {
+        background: rgba($danger, 0.12);
+      }
+    }
+  }
+
+  &__icon-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 32px;
+    border-radius: 12px;
+    transition: background 0.25s ease;
+  }
+
+  &__label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    padding: 0 2px;
+  }
+}
+
+// Espacio para bottom nav en móvil
+@include respond-to(lg) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 991.98px) {
+  body {
+    padding-bottom: calc(#{$bottom-nav-height} + env(safe-area-inset-bottom));
+  }
+
+  .footer {
+    margin-bottom: 0;
+  }
+}
